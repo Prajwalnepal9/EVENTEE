@@ -1,0 +1,34 @@
+{% extends 'index.html' %}
+
+{% block title %}Categories | Eventee{% endblock %}
+
+{% block content %}
+
+<section class="event-section">
+
+    <h1>Explore Categories</h1>
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+        <div class="category-card">
+
+            {% if category.image %}
+                <img src="{{ category.image.url }}"
+                     alt="{{ category.name }}">
+            {% endif %}
+
+            <h3>{{ category.name }}</h3>
+
+            <p>{{ category.description }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

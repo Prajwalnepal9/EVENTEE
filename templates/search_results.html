@@ -1,0 +1,39 @@
+{% extends 'index.html' %}
+
+{% block title %}Search Results | Eventee{% endblock %}
+
+{% block content %}
+
+<section class="event-section">
+
+    <h1>Search Results</h1>
+
+    <p>Results for: {{ query }}</p>
+
+    <div class="event-grid">
+
+        {% for event in events %}
+
+        <div class="event-card">
+
+            <h3>{{ event.title }}</h3>
+
+            <p>{{ event.description|truncatewords:15 }}</p>
+
+            <a href="{% url 'events:event_detail' event.slug %}">
+                View Details
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No matching events found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

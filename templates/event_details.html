@@ -1,0 +1,49 @@
+{% extends 'index.html' %}
+
+{% block title %}{{ event.title }} | Eventee{% endblock %}
+
+{% block content %}
+
+<section class="event-detail">
+
+    {% if event.image %}
+        <img src="{{ event.image.url }}"
+             alt="{{ event.title }}">
+    {% endif %}
+
+    <h1>{{ event.title }}</h1>
+
+    <p>{{ event.description }}</p>
+
+    <p>
+        <strong>Date:</strong>
+        {{ event.start_date|date:"F d, Y H:i" }}
+    </p>
+
+    <p>
+        <strong>Venue:</strong>
+        {{ event.venue }}
+    </p>
+
+    <p>
+        <strong>Organizer:</strong>
+        {{ event.organizer }}
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        {{ event.category }}
+    </p>
+
+    <div class="detail-actions">
+        <a href="{% url 'events:event_update' event.slug %}" class="btn">
+            Edit Event
+        </a>
+        <a href="{% url 'events:event_delete' event.slug %}" class="btn btn-danger">
+            Delete Event
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

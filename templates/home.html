@@ -1,0 +1,91 @@
+{% extends 'index.html' %}
+
+{% block title %}Home | Eventee{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Discover Amazing Events</h1>
+
+    <p>Find events and experiences worth attending.</p>
+
+    <a href="{% url 'events:event_list' %}" class="btn">
+        Explore Events
+    </a>
+
+</section>
+
+
+<section class="event-section">
+
+    <h2>Featured Events</h2>
+
+    <div class="event-grid">
+
+        {% for event in featured_events %}
+
+        <div class="event-card">
+
+            {% if event.image %}
+                <img src="{{ event.image.url }}"
+                     alt="{{ event.title }}">
+            {% endif %}
+
+            <h3>{{ event.title }}</h3>
+
+            <p>{{ event.start_date|date:"M d, Y" }}</p>
+
+            <a href="{% url 'events:event_detail' event.slug %}">
+                View Details
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No featured events available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="event-section">
+
+    <h2>Upcoming Events</h2>
+
+    <div class="event-grid">
+
+        {% for event in upcoming_events %}
+
+        <div class="event-card">
+
+            {% if event.image %}
+                <img src="{{ event.image.url }}"
+                     alt="{{ event.title }}">
+            {% endif %}
+
+            <h3>{{ event.title }}</h3>
+
+            <p>{{ event.start_date|date:"M d, Y" }}</p>
+
+            <a href="{% url 'events:event_detail' event.slug %}">
+                Explore
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No upcoming events available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

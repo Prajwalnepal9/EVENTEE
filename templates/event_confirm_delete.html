@@ -1,0 +1,20 @@
+{% extends 'index.html' %}
+
+{% block title %}Delete {{ event.title }} | Eventee{% endblock %}
+
+{% block content %}
+<section class="event-section form-section">
+    <div class="form-card delete-card">
+        <h1>Delete Event</h1>
+        <p>Are you sure you want to delete <strong>{{ event.title }}</strong>?</p>
+
+        <form method="post" class="detail-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'events:event_detail' event.slug %}" class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
+</section>
+{% endblock %}

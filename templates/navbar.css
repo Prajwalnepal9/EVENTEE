@@ -1,0 +1,38 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 8%;
+    background: white;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #635bff;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a:hover {
+    color: #635bff;
+}
+
+.navbar input {
+    padding: 10px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+}
+
+.navbar button {
+    padding: 10px 15px;
+    border: none;
+    background: #635bff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}

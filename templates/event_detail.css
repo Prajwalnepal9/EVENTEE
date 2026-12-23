@@ -1,0 +1,22 @@
+.event-detail {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.event-detail img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.event-detail h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.event-detail p {
+    margin-bottom: 15px;
+}

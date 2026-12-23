@@ -1,0 +1,35 @@
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.event-card {
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    transition: transform 0.2s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.event-card h3,
+.event-card p,
+.event-card a {
+    margin: 12px 15px;
+}
+
+.event-card a {
+    display: inline-block;
+    color: #635bff;
+    font-weight: bold;
+}

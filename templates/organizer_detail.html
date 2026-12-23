@@ -1,0 +1,30 @@
+{% extends 'index.html' %}
+
+{% block title %}{{ organizer.name }} | Eventee{% endblock %}
+
+{% block content %}
+
+<section class="organizer-detail">
+
+    {% if organizer.logo %}
+        <img src="{{ organizer.logo.url }}"
+             alt="{{ organizer.name }}">
+    {% endif %}
+
+    <h1>{{ organizer.name }}</h1>
+
+    <p>{{ organizer.description }}</p>
+
+    <p>{{ organizer.email }}</p>
+
+    <p>{{ organizer.phone }}</p>
+
+    {% if organizer.website %}
+        <a href="{{ organizer.website }}">
+            Visit Website
+        </a>
+    {% endif %}
+
+</section>
+
+{% endblock %}
